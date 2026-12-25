@@ -1,0 +1,167 @@
+# 來源 id	繁中名稱	S=左右分開,T=計秒	別名（匯入與搜尋用，以 | 分隔）	部位覆寫
+Barbell_Bench_Press_-_Medium_Grip	槓鈴臥推		bench press|barbell bench press|bench press (barbell)|flat barbell bench press|平板臥推
+Barbell_Incline_Bench_Press_-_Medium_Grip	上斜槓鈴臥推		incline bench press|incline barbell bench press|incline bench press (barbell)
+Decline_Barbell_Bench_Press	下斜槓鈴臥推		decline bench press
+Close-Grip_Barbell_Bench_Press	窄握臥推		close grip bench press
+Dumbbell_Bench_Press	啞鈴臥推		bench press (dumbbell)|flat dumbbell bench press
+Incline_Dumbbell_Press	上斜啞鈴臥推		incline dumbbell bench press|incline bench press (dumbbell)
+Decline_Dumbbell_Bench_Press	下斜啞鈴臥推		
+One_Arm_Dumbbell_Bench_Press	單手啞鈴臥推	S	
+Dumbbell_Flyes	啞鈴飛鳥		dumbbell fly|chest fly (dumbbell)
+Incline_Dumbbell_Flyes	上斜啞鈴飛鳥		incline dumbbell fly
+Bent-Arm_Dumbbell_Pullover	啞鈴仰臥拉舉		dumbbell pullover
+Machine_Bench_Press	坐姿推胸機		chest press|machine chest press|chest press (machine)|seated chest press|胸推機
+Leverage_Chest_Press	分動式推胸機	S	iso-lateral chest press|hammer strength chest press|plate loaded chest press
+Leverage_Incline_Chest_Press	分動式上斜推胸機	S	iso-lateral incline press
+Leverage_Decline_Chest_Press	分動式下斜推胸機	S	iso-lateral decline press
+Butterfly	蝴蝶機夾胸		pec deck|pec fly|machine chest fly|chest fly (machine)|chest fly
+Smith_Machine_Bench_Press	史密斯臥推		bench press (smith machine)
+Smith_Machine_Incline_Bench_Press	史密斯上斜臥推		incline bench press (smith machine)
+Smith_Machine_Decline_Press	史密斯下斜臥推		
+Cable_Crossover	滑輪夾胸		cable fly|cable chest fly|chest fly (cable)
+Low_Cable_Crossover	低位滑輪夾胸		low cable fly
+Single-Arm_Cable_Crossover	單手滑輪夾胸	S	
+Cable_Chest_Press	滑輪推胸		
+Pushups	伏地挺身		push up|push ups|pushup
+Incline_Push-Up	上斜伏地挺身		
+Decline_Push-Up	下斜伏地挺身		
+Dips_-_Chest_Version	雙槓撐體（胸）		chest dip|dip|dips
+Barbell_Deadlift	硬舉		deadlift|conventional deadlift|deadlift (barbell)		背
+Sumo_Deadlift	相撲硬舉		sumo deadlift (barbell)
+Romanian_Deadlift	羅馬尼亞硬舉		rdl|barbell romanian deadlift|romanian deadlift (barbell)
+Stiff-Legged_Barbell_Deadlift	直腿硬舉		stiff leg deadlift
+Stiff-Legged_Dumbbell_Deadlift	啞鈴直腿硬舉		dumbbell romanian deadlift|romanian deadlift (dumbbell)|啞鈴羅馬尼亞硬舉
+Trap_Bar_Deadlift	六角槓硬舉		hex bar deadlift
+Rack_Pulls	架上硬舉		rack pull
+Wide-Grip_Lat_Pulldown	滑輪下拉		lat pulldown|lat pull down|cable lat pulldown|lat pulldown (cable)|高位下拉
+Close-Grip_Front_Lat_Pulldown	窄握滑輪下拉		close grip lat pulldown
+V-Bar_Pulldown	V 把下拉		v bar lat pulldown
+Underhand_Cable_Pulldowns	反握滑輪下拉		reverse grip lat pulldown
+One_Arm_Lat_Pulldown	單手滑輪下拉	S	single arm lat pulldown
+Straight-Arm_Pulldown	直臂下壓		straight arm lat pulldown
+Rope_Straight-Arm_Pulldown	繩索直臂下壓		
+Seated_Cable_Rows	坐姿划船		seated row|seated cable row|cable row|seated row (cable)
+Seated_One-arm_Cable_Pulley_Rows	單手坐姿划船	S	single arm cable row
+Leverage_Iso_Row	分動式划船機	S	iso-lateral row|hammer strength row
+Leverage_High_Row	分動式高位划船機	S	iso-lateral high row|high row
+Lying_T-Bar_Row	胸靠 T 槓划船		chest supported t bar row|chest supported row
+T-Bar_Row_with_Handle	T 槓划船		t bar row
+Bent_Over_Barbell_Row	槓鈴划船		barbell row|bent over row|bent over row (barbell)|barbell bent over row
+Reverse_Grip_Bent-Over_Rows	反握槓鈴划船		
+Smith_Machine_Bent_Over_Row	史密斯划船		
+One-Arm_Dumbbell_Row	單手啞鈴划船	S	dumbbell row|single arm dumbbell row|bent over dumbbell row
+Bent_Over_Two-Dumbbell_Row	雙手啞鈴划船		
+Dumbbell_Incline_Row	上斜椅啞鈴划船		chest supported dumbbell row
+Pullups	引體向上		pull up|pull ups|pullup
+Chin-Up	反握引體向上		chin up|chin ups
+Weighted_Pull_Ups	負重引體向上		weighted pull up
+Band_Assisted_Pull-Up	彈力帶輔助引體向上		
+Inverted_Row	反向划船		
+Hyperextensions_Back_Extensions	背伸展		back extension|hyperextension
+Barbell_Shrug	槓鈴聳肩		barbell shrugs
+Dumbbell_Shrug	啞鈴聳肩		shrug|dumbbell shrugs
+Barbell_Squat	槓鈴深蹲		squat|back squat|barbell back squat|squat (barbell)
+Barbell_Full_Squat	槓鈴全蹲		full squat
+Front_Barbell_Squat	前蹲舉		front squat|barbell front squat
+Box_Squat	箱上深蹲		
+Smith_Machine_Squat	史密斯深蹲		squat (smith machine)
+Dumbbell_Squat	啞鈴深蹲		
+Goblet_Squat	高腳杯深蹲		dumbbell goblet squat|kettlebell goblet squat
+Plie_Dumbbell_Squat	寬站姿啞鈴深蹲		sumo squat
+Bodyweight_Squat	徒手深蹲		air squat|body weight squat
+Hack_Squat	哈克深蹲		hack squat (machine)
+Leg_Press	腿推		leg press (machine)|machine leg press|腿推舉
+Narrow_Stance_Leg_Press	窄站距腿推		
+Leg_Extensions	腿伸屈		leg extension|leg extension (machine)|machine leg extension|腿伸展
+Single-Leg_Leg_Extension	單腳腿伸屈	S	
+Seated_Leg_Curl	坐姿腿彎舉		leg curl|leg curl (machine)|seated leg curl (machine)
+Lying_Leg_Curls	俯臥腿彎舉		lying leg curl
+Standing_Leg_Curl	站姿單腳腿彎舉	S	
+Barbell_Lunge	槓鈴弓箭步		
+Barbell_Walking_Lunge	槓鈴走路弓箭步		
+Dumbbell_Lunges	啞鈴弓箭步	S	lunge|lunges|dumbbell lunge
+Dumbbell_Rear_Lunge	啞鈴後跨弓箭步	S	reverse lunge
+Bodyweight_Walking_Lunge	徒手走路弓箭步		walking lunge
+Split_Squat_with_Dumbbells	啞鈴分腿蹲	S	split squat|dumbbell split squat
+Dumbbell_Step_Ups	啞鈴登階	S	step up|dumbbell step up
+Smith_Single-Leg_Split_Squat	史密斯分腿蹲	S	
+Barbell_Hip_Thrust	槓鈴臀推		hip thrust|barbell hip thrusts
+Barbell_Glute_Bridge	槓鈴臀橋		
+Butt_Lift_Bridge	徒手臀橋		glute bridge
+Single_Leg_Glute_Bridge	單腳臀橋	S	
+One-Legged_Cable_Kickback	滑輪後踢腿	S	cable kickback|glute kickback cable
+Pull_Through	滑輪髖伸		cable pull through
+Good_Morning	早安運動		
+Thigh_Abductor	髖外展機		hip abduction|hip abduction (machine)|abductor machine|外展機
+Thigh_Adductor	髖內收機		hip adduction|hip adduction (machine)|adductor machine|內收機
+Standing_Calf_Raises	站姿提踵機		standing calf raise|calf raise|calf raises
+Seated_Calf_Raise	坐姿提踵機		seated calf raise (machine)
+Calf_Press_On_The_Leg_Press_Machine	腿推機提踵		
+Standing_Dumbbell_Calf_Raise	啞鈴提踵		dumbbell calf raise
+One-Arm_Kettlebell_Swings	單手壺鈴擺盪	S	
+Barbell_Shoulder_Press	槓鈴肩推		overhead press|shoulder press|barbell overhead press|overhead press (barbell)
+Standing_Military_Press	站姿軍式肩推		military press
+Seated_Barbell_Military_Press	坐姿槓鈴肩推		
+Dumbbell_Shoulder_Press	啞鈴肩推		shoulder press (dumbbell)|dumbbell overhead press|seated dumbbell shoulder press
+Dumbbell_One-Arm_Shoulder_Press	單手啞鈴肩推	S	
+Arnold_Dumbbell_Press	阿諾肩推		arnold press
+Machine_Shoulder_Military_Press	肩推機		shoulder press (machine)|machine shoulder press
+Leverage_Shoulder_Press	分動式肩推機	S	iso-lateral shoulder press
+Smith_Machine_Overhead_Shoulder_Press	史密斯肩推		
+Side_Lateral_Raise	啞鈴側平舉		lateral raise|dumbbell lateral raise|lateral raise (dumbbell)|側平舉
+One-Arm_Side_Laterals	啞鈴單手側平舉	S	single arm lateral raise
+Standing_Low-Pulley_Deltoid_Raise	滑輪單手側平舉	S	cable lateral raise|lateral raise (cable)
+Front_Dumbbell_Raise	啞鈴前平舉		front raise|dumbbell front raise
+Front_Cable_Raise	滑輪前平舉		cable front raise
+Reverse_Flyes	啞鈴反向飛鳥		reverse fly|rear delt fly|dumbbell reverse fly
+Seated_Bent-Over_Rear_Delt_Raise	坐姿俯身側平舉		
+Reverse_Machine_Flyes	反向蝴蝶機		reverse pec deck|rear delt fly (machine)|reverse fly (machine)
+Cable_Rear_Delt_Fly	滑輪反向飛鳥		
+Face_Pull	臉拉		cable face pull|face pulls
+Upright_Barbell_Row	槓鈴直立划船		upright row
+Barbell_Curl	槓鈴彎舉		barbell bicep curl|bicep curl (barbell)
+EZ-Bar_Curl	曲槓彎舉		ez bar curl|ez bar bicep curl
+Dumbbell_Bicep_Curl	啞鈴彎舉		bicep curl|biceps curl|dumbbell curl|bicep curl (dumbbell)
+Dumbbell_Alternate_Bicep_Curl	啞鈴交替彎舉	S	alternating bicep curl
+Incline_Dumbbell_Curl	上斜啞鈴彎舉		
+Hammer_Curls	錘式彎舉		hammer curl|dumbbell hammer curl
+Concentration_Curls	集中彎舉	S	concentration curl
+Preacher_Curl	槓鈴牧師椅彎舉		barbell preacher curl
+One_Arm_Dumbbell_Preacher_Curl	單手啞鈴牧師椅彎舉	S	
+Machine_Preacher_Curls	牧師椅彎舉機		preacher curl machine
+Machine_Bicep_Curl	二頭彎舉機		bicep curl (machine)
+Standing_Biceps_Cable_Curl	滑輪彎舉		cable curl|cable bicep curl|bicep curl (cable)
+Standing_One-Arm_Cable_Curl	單手滑輪彎舉	S	
+Cable_Hammer_Curls_-_Rope_Attachment	繩索錘式彎舉		rope hammer curl
+Reverse_Barbell_Curl	反握槓鈴彎舉		reverse curl
+Triceps_Pushdown	三頭下壓		tricep pushdown|cable tricep pushdown|triceps push down
+Triceps_Pushdown_-_Rope_Attachment	繩索三頭下壓		rope pushdown|tricep rope pushdown
+Triceps_Pushdown_-_V-Bar_Attachment	V 把三頭下壓		
+Cable_One_Arm_Tricep_Extension	單手滑輪三頭伸展	S	single arm tricep pushdown
+Triceps_Overhead_Extension_with_Rope	繩索過頭三頭伸展		cable overhead tricep extension
+Standing_Dumbbell_Triceps_Extension	啞鈴過頭三頭伸展		overhead tricep extension|dumbbell overhead tricep extension|過頭三頭伸展
+Dumbbell_One-Arm_Triceps_Extension	單手啞鈴三頭伸展	S	
+EZ-Bar_Skullcrusher	曲槓仰臥三頭伸展		skull crusher|skullcrusher|lying tricep extension
+Tricep_Dumbbell_Kickback	啞鈴三頭後伸	S	tricep kickback
+Dips_-_Triceps_Version	雙槓撐體（三頭）		tricep dip|triceps dip
+Bench_Dips	板凳撐體		bench dip
+Dip_Machine	撐體機		seated dip machine
+Machine_Triceps_Extension	三頭伸展機		tricep extension (machine)
+Palms-Up_Barbell_Wrist_Curl_Over_A_Bench	槓鈴腕彎舉		wrist curl
+Crunches	捲腹		crunch
+Sit-Up	仰臥起坐		sit up|sit ups
+Cable_Crunch	滑輪捲腹		
+Ab_Crunch_Machine	腹部捲腹機		crunch (machine)|ab crunch
+Decline_Crunch	下斜捲腹		
+Reverse_Crunch	反向捲腹		
+Hanging_Leg_Raise	懸吊抬腿		
+Flat_Bench_Lying_Leg_Raise	仰臥抬腿		leg raise|lying leg raise
+Knee_Hip_Raise_On_Parallel_Bars	雙槓抬膝		captains chair leg raise|knee raise
+Russian_Twist	俄羅斯轉體		
+Plank	棒式	T	front plank|forearm plank|平板支撐
+Side_Bridge	側棒式	ST	side plank
+Ab_Roller	健腹輪		ab wheel|ab wheel rollout
+Dead_Bug	死蟲式		
+Pallof_Press	帕洛夫推	S	
+Dumbbell_Side_Bend	啞鈴側彎	S	
+Standing_Cable_Wood_Chop	滑輪伐木	S	cable wood chop|wood chop

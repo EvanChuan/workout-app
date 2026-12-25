@@ -1,0 +1,17 @@
+[
+  {"id":"own-bulgarian-split-squat","name":"保加利亞分腿蹲","en":"Bulgarian Split Squat","group":"腿","muscle":"quadriceps","equipment":"啞鈴","split":true,"aliases":["dumbbell bulgarian split squat"]},
+  {"id":"own-single-leg-rdl","name":"單腳羅馬尼亞硬舉","en":"Single Leg Romanian Deadlift","group":"腿","muscle":"hamstrings","equipment":"啞鈴","split":true},
+  {"id":"own-single-leg-press","name":"單腳腿推","en":"Single Leg Press","group":"腿","muscle":"quadriceps","equipment":"機械","split":true},
+  {"id":"own-hip-thrust-machine","name":"臀推機","en":"Hip Thrust (Machine)","group":"腿","muscle":"glutes","equipment":"機械","aliases":["machine hip thrust"]},
+  {"id":"own-glute-kickback-machine","name":"後踢腿機","en":"Glute Kickback (Machine)","group":"腿","muscle":"glutes","equipment":"機械","split":true},
+  {"id":"own-pendulum-squat","name":"鐘擺深蹲機","en":"Pendulum Squat","group":"腿","muscle":"quadriceps","equipment":"機械"},
+  {"id":"own-belt-squat","name":"腰帶深蹲機","en":"Belt Squat","group":"腿","muscle":"quadriceps","equipment":"機械"},
+  {"id":"own-lateral-raise-machine","name":"側平舉機","en":"Lateral Raise (Machine)","group":"肩","muscle":"shoulders","equipment":"機械","aliases":["machine lateral raise"]},
+  {"id":"own-incline-press-machine","name":"上斜推胸機","en":"Incline Chest Press (Machine)","group":"胸","muscle":"chest","equipment":"機械","aliases":["machine incline chest press"]},
+  {"id":"own-seated-row-machine","name":"坐姿划船機","en":"Seated Row (Machine)","group":"背","muscle":"middle back","equipment":"機械","aliases":["machine row"]},
+  {"id":"own-lat-pulldown-iso","name":"分動式下拉機","en":"Iso-Lateral Lat Pulldown","group":"背","muscle":"lats","equipment":"機械","split":true},
+  {"id":"own-assisted-pull-up","name":"輔助引體向上機","en":"Assisted Pull Up (Machine)","group":"背","muscle":"lats","equipment":"機械","aliases":["assisted pull up"]},
+  {"id":"own-back-extension-machine","name":"背伸展機","en":"Back Extension (Machine)","group":"背","muscle":"lower back","equipment":"機械"},
+  {"id":"own-torso-rotation-machine","name":"轉體機","en":"Torso Rotation (Machine)","group":"核心","muscle":"abdominals","equipment":"機械","split":true},
+  {"id":"own-farmers-carry","name":"農夫走路","en":"Farmers Carry","group":"其他","muscle":"forearms","equipment":"啞鈴","kind":"time","aliases":["farmers walk"]}
+]

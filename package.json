@@ -1,0 +1,9 @@
+{
+  "name": "workout-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-force-exit --test-timeout=20000 test/*.test.js",
+    "start": "python3 -m http.server 8080"
+  }
+}
