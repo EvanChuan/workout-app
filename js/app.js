@@ -1,4 +1,5 @@
 // 操作介面。資料一律透過 Store 讀寫，這裡只負責畫面與點按
+import { EQUIP_EN, MUSCLE } from './catalog.js';
 import { EQUIPMENT, GROUPS, localDate } from './core.js';
 import { DB } from './db.js';
 import { esc, paint, sortable } from './dom.js';
@@ -15,6 +16,8 @@ let store, demo = false;
 // 每一頁是 { view, ...參數 }。放進瀏覽器歷史，所以左滑返回也有作用
 let page = { view: 'home' }, depth = 0, ui = {};
 function go(view, params = {}, { replace = false, reset = false } = {}) {
+  // 離開選動作的畫面前記住搜尋和位置，看完說明回來才能接著挑
+  if (!replace && !reset && page.view === 'pick') history.replaceState({ page, depth, ui, y: scrollY }, '');
   page = { view, ...params }; ui = {};
   if (reset) depth = 0; else if (!replace) depth++;
   history[replace || reset ? 'replaceState' : 'pushState']({ page, depth }, '');
@@ -23,7 +26,7 @@ function go(view, params = {}, { replace = false, reset = false } = {}) {
 // 返回要等瀏覽器回應；先換掉 page 物件，這段時間內的重複點按就會被忽略
 const leave = n => { page = { ...page }; history.go(-n); };
 const back = () => (depth > 0 ? leave(1) : go('home', {}, { reset: true }));
-addEventListener('popstate', ev => { page = ev.state?.page || { view: 'home' }; depth = ev.state?.depth || 0; ui = {}; render(true); });
+addEventListener('popstate', ev => { page = ev.state?.page || { view: 'home' }; depth = ev.state?.depth || 0; ui = ev.state?.ui || {}; render(true); if (ev.state?.y) scrollTo(0, ev.state.y); });
 
 // ---------- 小零件 ----------
 const WD = '日一二三四五六';
@@ -34,6 +37,9 @@ const nameOf = e => store.catalog.get(e.ex)?.name || e.name || '未命名動作'
 const tab = ex => { const g = partOf(ex); return `<span class="tab ${PART[g]}">${g}</span>`; };
 const btn = (act, label, cls = '', data = '') => `<button class="${cls}" data-a="${act}" ${data}>${label}</button>`;
 const head = (title, { left = '返回', right = '', sub = '' } = {}) => `<div class="top">${btn('back', `${chevL}${left}`, 'link backbtn')}${right}</div><header class="title"><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</header>`;
+// 縮圖，點了看動作說明。steps：從說明頁加入動作後要退回幾層
+const pic = (ex, data = '') => { const x = store.catalog.get(ex); return x ? btn('nav', x.img ? `<img src="img/s/${x.img}.webp" width="56" height="56" alt="" loading="lazy">` : '說明', 'pic', `data-v="info" data-ex="${esc(ex)}" ${data} aria-label="${esc(x.name)}的動作說明"`) : ''; };
+const link = (url, label, cls = 'alt') => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
 const section = (t, right = '') => `<div class="sec"><h2>${t}</h2>${right}</div>`;
 const chev = '<svg class="chev" width="9" height="16" viewBox="0 0 9 16" aria-hidden="true"><path d="M1.5 2l6 6-6 6"/></svg>';
 const chevL = '<svg class="chev" width="9" height="16" viewBox="0 0 9 16" aria-hidden="true"><path d="M7.500 2l-6 6 6 6"/></svg>';
@@ -83,7 +89,7 @@ const V = {
     if (!s) return gone();
     const st = past && W.stats(s, store.library.unit);
     return `${head(title(s), { sub: past ? `${day(s.date)} · ${st.sets} 組${st.minutes ? ` · ${st.minutes} 分鐘` : ''}` : count(s) })}
-      <ul class="line-top">${s.entries.map(e => `<li class="ex">${tab(e.ex)}<div class="body"><b>${esc(nameOf(e))}</b><div class="grps">${grouped(e)}</div></div></li>`).join('') || '<li class="empty">這份課表還沒有動作。</li>'}</ul>
+      <ul class="line-top">${s.entries.map(e => `<li class="ex">${tab(e.ex)}${pic(e.ex)}<div class="body"><b>${esc(nameOf(e))}</b><div class="grps">${grouped(e)}</div></div></li>`).join('') || '<li class="empty">這份課表還沒有動作。</li>'}</ul>
       <div class="pad">${store.active ? '<p class="note">要先結束進行中的訓練，才能開始新的。</p>' : s.entries.length ? btn('begin', '照這份開始', 'go', scopeData()) : ''}
       ${past ? `<div class="two">${btn('nav', '查看與修改', 'alt', `data-v="past" ${scopeData()}`)}${btn('toTpl', '存成課表', 'alt')}</div>` : `<div class="two">${btn('nav', '編輯課表', 'alt', `data-v="list" ${scopeData()}`)}${sure('delTpl', '刪除課表')}</div>`}</div>`;
   },
@@ -110,6 +116,7 @@ const V = {
     const live = page.scope === 'active', next = live && s.entries[i + 1], last = live && store.last(e.ex);
     let n = 0;
     return `${head(esc(nameOf(e)), { left: live ? '回到清單' : '返回', right: next ? btn('nav', '下一個動作', 'link', `data-v="entry" data-scope="active" data-entry="${next.id}" data-replace="1"`) : '', sub: last ? `上次 ${day(last.date)}：${brief(last.sets, e.kind)}` : live ? '第一次記錄這個動作' : '' })}
+      ${store.catalog.get(e.ex) ? `<div class="how">${btn('nav', `${esc(store.catalog.get(e.ex).en || '')}<span>示意圖與影片</span>${chev}`, 'link', `data-v="info" data-ex="${esc(e.ex)}"`)}</div>` : ''}
       ${section(`${tab(e.ex)} ${e.sets.length} 組`, `<label class="sw">左右分開<input type="checkbox" id="split"${e.split ? ' checked' : ''}><i></i></label>`)}
       <ul class="sets">${e.sets.map((x, j) => {
     const open = ui.open === j, no = x.type === 'work' ? ++n : '';
@@ -138,11 +145,25 @@ const V = {
     if (!q && g === '最近') { list = store.recentExercises(20); if (!list.length) list = store.catalog.search({ equipment: ui.equip }).slice(0, 30); else if (ui.equip) list = list.filter(e => e.equipment === ui.equip); } else list = store.catalog.search({ q, group: q || g === '最近' ? undefined : g, equipment: ui.equip, hidden: manage });
     const max = ui.max || 40, exact = q.trim() && store.catalog.find(q);
     return `${head(manage ? '動作清單' : '選擇動作')}
-      <div class="pad slim"><label class="f">搜尋<input id="q" type="search" placeholder="例如：臥推、bench press" autocomplete="off" value="${esc(q)}"></label>
+      <div class="pad slim"><label class="f">搜尋<input id="q" type="search" placeholder="臥推、bench press、胸 啞鈴" autocomplete="off" value="${esc(q)}"></label>
       <div class="chips" role="group" aria-label="部位">${['最近', ...GROUPS].map(x => btn('group', x, PART[x] || '', `data-v="${x}" aria-pressed="${!q && g === x}"`)).join('')}</div>
       <label class="f inline">器材<select id="equip"><option value="">全部</option>${EQUIPMENT.map(x => `<option${ui.equip === x ? ' selected' : ''}>${x}</option>`).join('')}</select></label></div>
       <ul class="line-top">${list.slice(0, max).map(x => pickRow(x, manage ? '編輯' : page.entry ? '換這個' : '加入')).join('') || '<li class="empty">找不到符合的動作。</li>'}</ul>
       <div class="pad">${list.length > max ? btn('more', `顯示更多（還有 ${list.length - max} 個）`, 'alt') : ''}${exact && exact.name === q.trim() ? '' : btn('newEx', q.trim() ? `＋ 新增「${esc(q.trim())}」` : '＋ 新增自己的動作', 'alt')}</div>`;
+  },
+
+  info() {
+    const x = store.catalog.get(page.ex), m = MUSCLE[x?.muscle];
+    if (!x) return gone();
+    const yt = q => `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
+    const zh = link(yt(`${x.name} 教學`), '中文教學影片'), en = x.en ? link(yt(`${x.en} exercise how to`), '英文教學影片') : '';
+    const fact = (k, v, e) => (v ? `<li><span>${k}</span><b>${esc(v)}</b><small>${esc(e || '')}</small></li>` : '');
+    return `${head(esc(x.name), { sub: esc(x.en || '') })}
+      ${x.img ? `<figure><img src="img/${x.img}.webp" width="720" height="380" alt="${esc(x.name)}的兩個動作位置">${x.near ? '<figcaption>這張是相近的動作，握法或器材可能不同。</figcaption>' : ''}</figure>` : ''}
+      <ul class="facts line-top">${fact('主要肌群', m?.[0] || x.group, m?.[1])}${fact('器材', x.equipment, EQUIP_EN[x.equipment])}${fact('也叫做', (x.aliases || []).join('、'))}</ul>
+      <div class="pad">${page.steps ? btn('choose', page.entry ? '換成這個動作' : '加入這個動作', 'go', `data-ex="${esc(x.id)}"`) : ''}
+      <div class="two">${x.common || !en ? zh + en : en + zh}</div>${x.img ? '' : link(`https://www.google.com/search?udm=2&q=${encodeURIComponent(x.en ? `${x.en} exercise` : `${x.name} 健身`)}`, '找動作圖片')}
+      <p class="note">影片會開啟 YouTube 的搜尋結果。${x.img ? `示意圖改自 ${link('https://github.com/everkinetic/data', 'Everkinetic', 'ref')}（${link('https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant', 'CC BY-SA 4.0', 'ref')}）。` : '這個動作還沒有示意圖。'}</p></div>`;
   },
 
   exercise() {
@@ -226,7 +247,8 @@ function bodyForm() {
 const gone = () => `${head('找不到資料', { sub: '可能已經刪除，或訓練已結束' })}<div class="pad">${btn('home', '回首頁', 'go')}</div>`;
 const sure = (act, label) => (ui.sure === act ? btn(act, `確定${label}？`, 'danger on') : btn('sure', label, 'danger', `data-v="${act}"`));
 const lastText = x => { const l = store.last(x.id); return l ? `上次 ${text(l.sets.find(s => s.type === 'work') || l.sets[0], x.kind)}` : x.split ? '分左右' : ''; };
-const pickRow = (x, label) => `<li class="ex">${tab(x.id)}${btn('choose', `<span class="grow"><b>${esc(x.name)}</b><small>${[x.equipment, lastText(x), x.hidden ? '已隱藏' : ''].filter(Boolean).join(' · ')}</small></span><strong class="cont">${label}</strong>`, 'body row', `data-ex="${x.id}"`)}</li>`;
+const stepsBack = () => +page.steps || (page.view === 'pick' && page.entry ? 2 : 1);
+const pickRow = (x, label) => `<li class="ex">${tab(x.id)}${pic(x.id, page.scope === 'manage' ? '' : `${scopeData()}${page.entry ? ` data-entry="${page.entry}"` : ''} data-steps="${stepsBack() + 1}"`)}${btn('choose', `<span class="grow"><b>${esc(x.name)}</b>${x.en ? `<small class="en">${esc(x.en)}</small>` : ''}<small>${[x.equipment, lastText(x), x.hidden ? '已隱藏' : ''].filter(Boolean).join(' · ')}</small></span><strong class="cont">${label}</strong>`, 'body row', `data-ex="${x.id}"`)}</li>`;
 
 function editor(e, x, j) {
   const seg = (k, v, label) => btn('put', label, '', `data-k="${k}" data-v="${v}" data-i="${j}" aria-pressed="${x[k] === v}"`);
@@ -273,8 +295,8 @@ const add = async exId => {
   const ex = store.ex(exId), last = store.last(exId), u = store.catalog.unitOf(exId);
   if (page.entry) await mutate(s => W.swapEntry(s, page.entry, ex, last, u)); else await mutate(s => W.addEntry(s, ex, last, u));
   const edit = !!page.entry;
-  // 選完就回到清單；從「更換」進到「全部動作」時要退兩層
-  const steps = page.view === 'pick' && page.entry ? 2 : 1;
+  // 選完就回到清單；中間經過「全部動作」或說明頁時要多退幾層
+  const steps = stepsBack();
   if (depth >= steps) { afterBack = { edit }; leave(steps); } else go('list', { scope: page.scope, id: page.id }, { replace: true });
 };
 let afterBack = null;

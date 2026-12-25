@@ -1,0 +1,8 @@
+動作示意圖 / Exercise illustrations
+
+來源 Source: Everkinetic, https://github.com/everkinetic/data （created by Greg Priday, based on everkinetic.com）
+授權 License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+
+修改 Changes: 把同一個動作的兩張圖裁切、合併成一張並轉成 WebP；s/ 資料夾是縮圖。
+The two poses of each exercise were cropped, combined and converted to WebP; s/ holds thumbnails.
+這個資料夾的圖片沿用相同授權。 The images in this folder are shared under the same license.

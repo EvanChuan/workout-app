@@ -1,6 +1,6 @@
 // 瀏覽器端對端測試，需要 Playwright：node test/e2e.cjs
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),assert=require('assert');
-const R=path.join(__dirname,'..'),D=fs.mkdtempSync(path.join(require('os').tmpdir(),'workout-')),T={html:'text/html',js:'text/javascript',css:'text/css',json:'application/json',png:'image/png',woff2:'font/woff2',webmanifest:'application/manifest+json'};
+const R=path.join(__dirname,'..'),D=fs.mkdtempSync(path.join(require('os').tmpdir(),'workout-')),T={html:'text/html',js:'text/javascript',css:'text/css',json:'application/json',png:'image/png',webp:'image/webp',woff2:'font/woff2',webmanifest:'application/manifest+json'};
 fs.mkdirSync(D+'/shots');
 const sv=http.createServer((q,r)=>{let u=q.url.split('?')[0];if(u.endsWith('/'))u+='index.html';let f=path.join(R,u);if(!fs.existsSync(f)){r.writeHead(404);return r.end()}let b=fs.readFileSync(f);if(u=='/js/main.js'&&global.demo)b="import '../demo/main.js'";r.writeHead(200,{'content-type':T[f.split('.').pop()]||'text/plain'});r.end(b)}).listen(8123);
 (async()=>{const b=await chromium.launch();const errs=[];
@@ -20,6 +20,9 @@ const g=p.locator('[data-drag]'),y=async i=>{const r=await g.nth(i).boundingBox(
 let first=await p.textContent('.ex b >> nth=3');let [x1,y1]=await y(3),[,y0]=await y(1);await p.mouse.move(x1,y1);await p.mouse.down();await p.mouse.move(x1,y0-20,{steps:6});await shot(p,'drag');await p.mouse.up();await p.waitForTimeout(150);assert.equal(await p.textContent('.ex b >> nth=1'),first);step('拖曳排序');await shot(p,'adjust');
 await t(p,'.tools >> nth=0 >> text=更換');await shot(p,'swap');await t(p,'[data-a=choose] >> nth=0');await p.waitForTimeout(150);assert.equal(await p.locator('.ex').count(),6);step('更換動作並保留完成組');
 await t(p,'.tools >> nth=5 >> text=移除');await t(p,'text=確定？');assert.equal(await p.locator('.ex').count(),5);step('移除動作');
+await t(p,'text=加入動作');await p.fill('#q','hack');await p.waitForTimeout(150);await t(p,'.pic >> nth=0');await p.waitForTimeout(200);assert.match(await p.textContent('.title p'),/Hack/);assert.ok(await p.evaluate(()=>document.querySelector('figure img').naturalWidth>0));assert.match(await p.getAttribute('a.alt >> nth=0','href'),/youtube\.com\/results/);await shot(p,'info');await t(p,'.backbtn');await p.waitForTimeout(120);assert.equal(await p.inputValue('#q'),'hack');
+await t(p,'.pic >> nth=0');await t(p,'text=加入這個動作');await p.waitForTimeout(250);assert.equal(await p.locator('.ex').count(),6);await t(p,'text=調整清單');await t(p,'.tools >> nth=5 >> text=移除');await t(p,'text=確定？');
+await t(p,'.tools >> nth=3 >> text=更換');await t(p,'.pic >> nth=0');await t(p,'text=換成這個動作');await p.waitForTimeout(250);assert.equal(await p.locator('.tools').count(),5);step('看說明、返回保留搜尋、從說明加入與更換');
 await t(p,'text=加入動作');await p.fill('#q','squat');await p.waitForTimeout(100);await shot(p,'pick');await p.dblclick('[data-a=choose] >> nth=0');await p.waitForTimeout(250);assert.equal(await p.locator('.ex').count(),6);step('搜尋、連點只加一次');
 await t(p,'.row:has-text("側平舉"),.plain:has-text("側平舉")');if(!await p.isChecked('#split'))await t(p,'.sw');await t(p,'.line >> nth=0');await t(p,'[data-k=r2][data-d="-1"]');await shot(p,'split');step('左右分開');
 await p.goBack();await p.waitForTimeout(100);await p.reload();await p.waitForSelector('.now');await shot(p,'resume');await t(p,'.now');step('重新整理後可繼續');

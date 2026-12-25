@@ -28,7 +28,7 @@
 
 ## 更新動作資料庫
 
-中文名稱、別名、是否分左右寫在 `tools/zh.tsv`；資料庫沒有的動作加在 `tools/extra.json`。改完後執行：
+常用動作的中文名稱、別名、是否分左右寫在 `tools/zh.tsv`，示意圖編號寫在 `tools/images.tsv`；較少用的動作，名稱和圖都寫在 `tools/zh-more.tsv`；資料庫沒有的動作加在 `tools/extra.json`。改完後執行：
 
 ```
 git clone --depth 1 https://github.com/yuhonas/free-exercise-db /tmp/free-exercise-db
@@ -36,5 +36,7 @@ node tools/build-catalog.mjs /tmp/free-exercise-db/dist/exercises.json
 ```
 
 動作資料改編自 [free-exercise-db](https://github.com/yuhonas/free-exercise-db)（Unlicense，公共領域）。該專案的圖片版權不明，因此沒有使用。
+
+示意圖在 `img/`（縮圖在 `img/s/`），改自 [Everkinetic](https://github.com/everkinetic/data)，授權是 CC BY-SA 4.0，見 `img/LICENSE.txt`。手機會一直保留看過的圖，換圖時請用新的檔名。教學影片只連到 YouTube 搜尋，不指定影片。
 
 手寫感字型是 [LXGW WenKai TC](https://github.com/lxgw/LxgwWenkaiTC)，授權見 `fonts/OFL.txt`。

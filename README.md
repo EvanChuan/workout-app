@@ -19,7 +19,8 @@
 - **隨時調整**：器材被占用或沒力了，可以換動作、改順序，已完成的組會保留。
 - **自動計算組間休息**：打勾就開始計時，不用另外按碼表。
 - **分得清楚**：暖身、正式、冷卻用不同顏色；單手動作可以左右分開記；公斤和磅都支援。
-- **內建 600 多個動作**：常用動作有中文名稱，也可以新增自己的。
+- **內建 600 多個動作**：每個都有中英文名稱，用中文、英文或「胸 啞鈴」都找得到，也可以新增自己的。
+- **不認得動作也沒關係**：240 多個動作有示意圖，每個動作都能一鍵搜尋中英文教學影片。
 - **記錄身體狀況**：精神、痠痛、睡眠、體重和身高。
 - **資料帶得走**：全部紀錄可以匯出成 Excel。
 - **沒網路也能用**：在手機上開過一次後，訊號不好的健身房也能記錄。
@@ -58,4 +59,4 @@
 
 ---
 
-想了解程式怎麼運作，請看[開發說明](docs/DEVELOPMENT.md)和[規格](docs/SPEC.md)。動作資料改編自 [free-exercise-db](https://github.com/yuhonas/free-exercise-db)，字型為 [LXGW WenKai TC](https://github.com/lxgw/LxgwWenkaiTC)。
+想了解程式怎麼運作，請看[開發說明](docs/DEVELOPMENT.md)和[規格](docs/SPEC.md)。動作資料改編自 [free-exercise-db](https://github.com/yuhonas/free-exercise-db)，示意圖改自 [Everkinetic](https://github.com/everkinetic/data)（[CC BY-SA 4.0](img/LICENSE.txt)），字型為 [LXGW WenKai TC](https://github.com/lxgw/LxgwWenkaiTC)。

@@ -1,6 +1,14 @@
 // 動作資料庫：內建清單加上使用者自訂，提供查詢、搜尋、替代建議
 export const normName = s => String(s ?? '').toLowerCase().replace(/[-_]/g, ' ').replace(/\s+/g, ' ').trim();
 
+export const MUSCLE = {
+  chest: ['胸大肌', 'Chest'], lats: ['背闊肌', 'Lats'], 'middle back': ['中背', 'Middle back'], 'lower back': ['下背', 'Lower back'], traps: ['斜方肌', 'Traps'],
+  shoulders: ['肩膀（三角肌）', 'Shoulders'], neck: ['頸部', 'Neck'], quadriceps: ['大腿前側（股四頭肌）', 'Quadriceps'], hamstrings: ['大腿後側（腿後肌）', 'Hamstrings'],
+  glutes: ['臀部', 'Glutes'], calves: ['小腿', 'Calves'], abductors: ['臀部外側（髖外展）', 'Abductors'], adductors: ['大腿內側（髖內收）', 'Adductors'],
+  biceps: ['二頭肌', 'Biceps'], triceps: ['三頭肌', 'Triceps'], forearms: ['前臂', 'Forearms'], abdominals: ['腹肌', 'Abdominals'],
+};
+export const EQUIP_EN = { 槓鈴: 'Barbell', 啞鈴: 'Dumbbell', 機械: 'Machine', 滑輪: 'Cable', 徒手: 'Bodyweight', 壺鈴: 'Kettlebell', 彈力帶: 'Band' };
+
 export class Catalog {
   constructor(builtin, library) {
     const own = new Map(library.exercises.map(e => [e.id, e]));
@@ -25,10 +33,13 @@ export class Catalog {
     const hits = [];
     for (const e of this.list) {
       if ((e.hidden && !hidden) || (group && e.group !== group) || (equipment && e.equipment !== equipment)) continue;
-      const text = normName([e.name, e.en, ...(e.aliases || [])].join(' '));
-      if (!words.every(w => text.includes(w))) continue;
+      // 先比對名稱；沒有的字再看部位、肌群、器材，所以不知道名稱也能用「胸 啞鈴」找
+      const name = normName([e.name, e.en, ...(e.aliases || [])].join(' ')), text = `${name} ${name.replace(/ /g, '')}`;
+      const about = normName([e.group, e.equipment, EQUIP_EN[e.equipment], ...(MUSCLE[e.muscle] || [])].join(' '));
+      const named = words.every(w => text.includes(w));
+      if (!named && !words.every(w => text.includes(w) || about.includes(w))) continue;
       const exact = words.length && [e.name, e.en, ...(e.aliases || [])].some(n => normName(n) === words.join(' '));
-      hits.push([exact ? 0 : e.common ? 1 : 2, e]);
+      hits.push([exact ? 0 : (named ? 1 : 3) + (e.common ? 0 : 1), e]);
     }
     return hits.sort((a, b) => a[0] - b[0]).map(h => h[1]);
   }
