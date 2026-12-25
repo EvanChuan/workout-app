@@ -98,7 +98,8 @@ const V = {
           <div class="body">${btn('nav', `<b>${esc(nameOf(e))}</b><small>${mainSet(e)}</small>`, 'plain', `data-v="entry" ${scopeData()} data-entry="${e.id}"`)}
           <div class="tools">${btn('move', '↑', '', `data-e="${e.id}" data-to="${i - 1}" aria-label="上移"${i ? '' : ' disabled'}`)}${btn('move', '↓', '', `data-e="${e.id}" data-to="${i + 1}" aria-label="下移"${i < s.entries.length - 1 ? '' : ' disabled'}`)}${btn('nav', '更換', '', `data-v="swap" ${scopeData()} data-entry="${e.id}"`)}${btn('delEntry', ui.sure === e.id ? '確定？' : '移除', 'red', `data-e="${e.id}"`)}</div></div></li>`
       : `<li class="ex${e.sets.length && e.sets.every(x => x.done) ? ' fin' : ''}">${tab(e.ex)}${btn('nav', `<span class="grow"><b>${esc(nameOf(e))}</b><small>${mainSet(e)}</small></span>${tally(e)}`, 'body row', `data-v="entry" data-scope="active" data-entry="${e.id}"`)}</li>`)).join('') || '<li class="empty">先加入第一個動作。</li>'}</ul>
-      <div class="pad">${btn('nav', '＋ 加入動作', s.entries.length ? 'alt' : 'go', `data-v="pick" ${scopeData()}`)}</div>`;
+      <div class="pad">${btn('nav', '＋ 加入動作', s.entries.length ? 'alt' : 'go', `data-v="pick" ${scopeData()}`)}
+      ${live || !s.entries.length ? '' : store.active ? '<p class="note">課表已自動儲存。要先結束進行中的訓練，才能照這份開始。</p>' : `${btn('begin', '照這份開始', 'go', scopeData())}<p class="note">課表已自動儲存。按開始並打勾，才會留下訓練紀錄。</p>`}</div>`;
   },
 
   entry() {
