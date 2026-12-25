@@ -33,9 +33,10 @@ const partOf = ex => store.catalog.get(ex)?.group || '其他';
 const nameOf = e => store.catalog.get(e.ex)?.name || e.name || '未命名動作';
 const tab = ex => { const g = partOf(ex); return `<span class="tab ${PART[g]}">${g}</span>`; };
 const btn = (act, label, cls = '', data = '') => `<button class="${cls}" data-a="${act}" ${data}>${label}</button>`;
-const head = (title, { left = '返回', right = '', sub = '' } = {}) => `<div class="top">${btn('back', left, 'link')}${right}</div><header class="title"><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</header>`;
+const head = (title, { left = '返回', right = '', sub = '' } = {}) => `<div class="top">${btn('back', `${chevL}${left}`, 'link backbtn')}${right}</div><header class="title"><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</header>`;
 const section = (t, right = '') => `<div class="sec"><h2>${t}</h2>${right}</div>`;
 const chev = '<svg class="chev" width="9" height="16" viewBox="0 0 9 16" aria-hidden="true"><path d="M1.5 2l6 6-6 6"/></svg>';
+const chevL = '<svg class="chev" width="9" height="16" viewBox="0 0 9 16" aria-hidden="true"><path d="M7.500 2l-6 6 6 6"/></svg>';
 const check = '<svg width="34" height="34" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13.4 3.6"/></svg>';
 const parts = s => { const g = [...new Set(s.entries.map(e => partOf(e.ex)))].slice(0, 4); return `<span class="dots">${g.map(x => `<i class="${PART[x]}">${x}</i>`).join('')}</span>`; };
 const count = s => `${s.entries.length} 個動作 · ${s.entries.reduce((n, e) => n + e.sets.length, 0)} 組`;
@@ -91,7 +92,7 @@ const V = {
     const s = doc(), live = page.scope === 'active', edit = ui.edit ?? !live;
     if (!s) return gone();
     const st = W.stats(s);
-    return `${head(esc(s.name || s.title) || '今日清單', { left: live ? '首頁' : '完成', right: live ? btn('nav', '結束訓練', 'link red', 'data-v="finish"') : '', sub: live ? `${st.exercises} 個動作 · 已完成 ${st.sets}/${st.planned} 組` : count(s) })}
+    return `${head(esc(s.name || s.title) || '今日清單', { left: live ? '首頁' : '返回', right: live ? btn('nav', '結束訓練', 'link red', 'data-v="finish"') : btn('doneTpl', '完成', 'fill'), sub: live ? `${st.exercises} 個動作 · 已完成 ${st.sets}/${st.planned} 組` : count(s) })}
       ${live ? '' : `<div class="pad slim"><label class="f">課表名稱<input id="tplName" value="${esc(s.name)}" maxlength="40"></label></div>`}
       ${section('動作', live && s.entries.length ? btn('editList', edit ? '完成調整' : '調整清單', 'link') : '')}
       <ul class="${edit ? 'editing' : ''}">${s.entries.map((e, i) => (edit ? `<li class="ex"><button class="grip ${PART[partOf(e.ex)]}" data-drag aria-label="拖曳調整 ${esc(nameOf(e))} 的順序"><i></i><i></i><i></i></button>
@@ -99,7 +100,8 @@ const V = {
           <div class="tools">${btn('move', '↑', '', `data-e="${e.id}" data-to="${i - 1}" aria-label="上移"${i ? '' : ' disabled'}`)}${btn('move', '↓', '', `data-e="${e.id}" data-to="${i + 1}" aria-label="下移"${i < s.entries.length - 1 ? '' : ' disabled'}`)}${btn('nav', '更換', '', `data-v="swap" ${scopeData()} data-entry="${e.id}"`)}${btn('delEntry', ui.sure === e.id ? '確定？' : '移除', 'red', `data-e="${e.id}"`)}</div></div></li>`
       : `<li class="ex${e.sets.length && e.sets.every(x => x.done) ? ' fin' : ''}">${tab(e.ex)}${btn('nav', `<span class="grow"><b>${esc(nameOf(e))}</b><small>${mainSet(e)}</small></span>${tally(e)}`, 'body row', `data-v="entry" data-scope="active" data-entry="${e.id}"`)}</li>`)).join('') || '<li class="empty">先加入第一個動作。</li>'}</ul>
       <div class="pad">${btn('nav', '＋ 加入動作', s.entries.length ? 'alt' : 'go', `data-v="pick" ${scopeData()}`)}
-      ${live || !s.entries.length ? '' : store.active ? '<p class="note">課表已自動儲存。要先結束進行中的訓練，才能照這份開始。</p>' : `${btn('begin', '照這份開始', 'go', scopeData())}<p class="note">課表已自動儲存。按開始並打勾，才會留下訓練紀錄。</p>`}</div>`;
+      ${live || !s.entries.length ? '' : store.active ? '<p class="note">要先結束進行中的訓練，才能照這份開始。</p>' : btn('begin', '照這份開始', 'go', scopeData())}
+      ${live ? '' : `${s.entries.length ? btn('doneTpl', '完成，之後再練', 'alt') : ''}<p class="note">修改會自動儲存。排好的課表會放在首頁「我的課表」。</p>`}</div>`;
   },
 
   entry() {
@@ -335,6 +337,7 @@ const A = {
   async delPast() { await store.removeSession(page.id); back(); toast('已刪除'); },
   async toTpl() { const s = doc(), t = await store.saveAsTemplate(s.id, s.title || `${day(s.date)} 課表`); go('list', { scope: 'tpl', id: t.id }, { replace: true }); toast('已存成課表，可以在這裡改名'); },
   async makeTpl() { const n = $('#newName').value.trim(); if (!n) return toast('請填課表名稱'); const t = await store.createTemplate(n); go('list', { scope: 'tpl', id: t.id }, { replace: true }); return go('pick', { scope: 'tpl', id: t.id }); },
+  doneTpl() { go('home', {}, { reset: true }); toast('課表已儲存在「我的課表」'); },
   async delTpl() { await store.removeTemplate(page.id); back(); toast('已刪除課表，訓練紀錄不受影響'); },
 
   async connect() { await store.connect($('#repo').value, $('#token').value); $('#token').value = ''; render(); toast(store.sync.state === 'ok' ? '備份成功' : store.sync.message); },

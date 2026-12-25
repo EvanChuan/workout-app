@@ -16,8 +16,11 @@ b,.set strong,.rest strong,.stepper input,h1{font-family:var(--hand);font-weight
 small{font-size:15px;color:var(--mute)}
 .boot{padding:40px 20px 0 68px}
 
-.top{display:flex;justify-content:space-between;padding:8px 20px 0 calc(var(--edge) + 14px)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:8px 20px 0 calc(var(--edge) + 14px)}
 .link{color:var(--blue);font-weight:700;padding:0 4px;margin:0 -4px}
+.backbtn{display:flex;align-items:center;gap:7px;padding-right:12px}
+.backbtn .chev path{stroke:var(--blue);stroke-width:2.4}
+.fill{background:var(--blue);color:#fff;font-weight:700;border-radius:6px;padding:0 18px}
 .red{color:var(--red)!important}
 .title{padding:4px 20px 16px calc(var(--edge) + 14px)}
 .top~.title{padding-top:0}
@@ -156,3 +159,6 @@ nav [aria-current=page]{color:var(--blue);font-weight:700;box-shadow:inset 0 4px
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom));width:calc(100% - 32px);max-width:588px;background:var(--ink);color:#fff;padding:13px 16px;border-radius:6px;z-index:9}
 @media(max-width:350px){:root{--edge:46px}.line strong{font-size:20px}.seg{gap:3px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 從主畫面開啟時，iOS 會把狀態列下方一小段變模糊，按鈕要再往下 */
+@media(display-mode:standalone){.top{padding-top:22px}.title:first-child{padding-top:34px}}
