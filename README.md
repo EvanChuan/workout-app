@@ -1,49 +1,59 @@
 # 健身紀錄
 
-在手機上快速記錄重訓的網頁 app：照上次的菜單開始，做完打勾，自動計算組間休息，並備份到自己的私人 GitHub repo。
+**重訓用的手機筆記本：照上次的菜單開始，做完一組打一個勾。**
 
-**目前進度**：資料邏輯、動作資料庫與操作介面已完成並有測試。尚未用真實的 GitHub 金鑰、Motra 匯出檔和 iPhone 驗證。
+不用再重複打字記動作、重量和次數。免費、免註冊、沒有廣告，用手機瀏覽器就能開。
 
-## 架構
+### 👉 [打開健身紀錄](https://evanchuan.github.io/workout-app/)
 
-| 檔案 | 用途 |
-|---|---|
-| `js/app.js` | 所有畫面與點按 |
-| `js/dom.js` | 畫面更新、拖曳排序 |
-| `app.css` | 訓練手帳風格：部位用色籤，組別用螢光筆 |
-| `sw.js` | 離線使用 |
-| `demo/` | 試用版的示範資料，正式版不會載入 |
-| `js/store.js` | 介面唯一需要呼叫的入口：狀態、儲存、排程備份 |
-| `js/workout.js` | 訓練流程：開始、預填、換動作、打勾、休息計時、結束、更新課表 |
-| `js/catalog.js` | 動作搜尋、篩選、替代動作建議 |
-| `js/core.js` | 資料格式、檔案路徑、衝突合併 |
-| `js/sync.js` | GitHub 備份 |
-| `js/csv.js` | CSV 匯入（例如 Motra 匯出檔） |
-| `js/xlsx.js` | 匯出 Excel |
-| `js/db.js` | 手機端儲存（IndexedDB） |
-| `data/catalog.json` | 內建動作資料庫，由 `tools/build-catalog.mjs` 產生 |
+| 選擇今天的課表 | 看整份清單 | 記錄每一組 |
+|:---:|:---:|:---:|
+| ![首頁，列出課表和最近紀錄](docs/images/home.png) | ![今日清單，每個動作顯示完成幾組](docs/images/list.png) | ![臥推紀錄，每組可打勾和修改重量次數](docs/images/record.png) |
 
-沒有外部套件，也沒有打包步驟。規則細節見 [docs/SPEC.md](docs/SPEC.md)。
+## 可以做什麼
 
-## 測試
+- **照上次再練一次**：任何一次紀錄都能直接當成今天的菜單，重量和次數都先填好，有變再改。
+- **安排固定課表**：例如推日、拉日、腿日。也可以空白開始，到現場再決定。
+- **隨時調整**：器材被占用或沒力了，可以換動作、改順序，已完成的組會保留。
+- **自動計算組間休息**：打勾就開始計時，不用另外按碼表。
+- **分得清楚**：暖身、正式、冷卻用不同顏色；單手動作可以左右分開記；公斤和磅都支援。
+- **內建 600 多個動作**：常用動作有中文名稱，也可以新增自己的。
+- **記錄身體狀況**：精神、痠痛、睡眠、體重和身高。
+- **資料帶得走**：可以匯出 Excel，也可以匯入其他 app 的 CSV 紀錄。
+- **沒網路也能用**：在手機上開過一次後，訊號不好的健身房也能記錄。
 
-需要 Node.js 22 以上：`npm test`
+## 開始使用
 
-瀏覽器端對端測試另外需要 Playwright：`npm run test:e2e`
+**iPhone**：用 Safari 打開[這個網址](https://evanchuan.github.io/workout-app/)，按「分享」→「加入主畫面」。
 
-## 更新動作資料庫
+**Android**：用 Chrome 打開，按右上角選單 →「加到主畫面」。
 
-中文名稱、別名、是否分左右寫在 `tools/zh.tsv`；資料庫沒有的動作加在 `tools/extra.json`。改完後執行：
+之後從主畫面的圖示打開，按「空白開始」就能記第一次訓練。
 
-```
-git clone --depth 1 https://github.com/yuhonas/free-exercise-db /tmp/free-exercise-db
-node tools/build-catalog.mjs /tmp/free-exercise-db/dist/exercises.json
-```
+## 我的資料存在哪裡？
 
-動作資料改編自 [free-exercise-db](https://github.com/yuhonas/free-exercise-db)（Unlicense，公共領域）。該專案的圖片版權不明，因此沒有使用。
+存在你自己的手機裡。這個網站不會收集你的訓練紀錄，作者也看不到。
 
-手寫感字型是 [LXGW WenKai TC](https://github.com/lxgw/LxgwWenkaiTC)，授權見 `fonts/OFL.txt`。
+因此**刪除 app 圖示、清除瀏覽器資料或換手機，紀錄就可能消失**。建議定期匯出 Excel 留存，或設定下面的自動備份。Excel 適合查看和保存，不能再匯回 app；需要還原的話請用自動備份。
 
-## 隱私
+## 自動備份（選用）
 
-這個 repo 只放程式，不放任何訓練資料。訓練紀錄存在手機和你自己的私人 repo；程式會拒絕備份到公開的 repo。
+需要一個免費的 GitHub 帳號。紀錄會備份到只有你看得到的空間，換手機時可以還原。
+
+1. [建立一個 repo](https://github.com/new)（存放檔案的空間），名稱填 `workout-data`，選 **Private**，並勾選加入 README。
+2. [建立金鑰](https://github.com/settings/personal-access-tokens/new)：Repository access 選 **Only select repositories**，只勾 `workout-data`；Permissions 加入 **Contents**，設為 **Read and write**。
+3. 從主畫面打開 app，到「設定」把 repo 改成「你的帳號/workout-data」，貼上金鑰，按「連接並備份」。
+
+金鑰就像密碼，只會存在你的手機，請不要傳給別人。如果備份的 repo 是公開的，app 會拒絕備份。
+
+## 常見問題
+
+**可以自動計算次數嗎？** 不行，次數要自己記，但會先帶入上次的數字。
+
+**可以連接 Apple Watch 或 Garmin 嗎？** 目前不行。
+
+**遇到問題或有建議？** 歡迎到 [Issues](https://github.com/EvanChuan/workout-app/issues) 留言。那裡是公開的，請不要貼上金鑰或個人資料。
+
+---
+
+想了解程式怎麼運作，請看[開發說明](docs/DEVELOPMENT.md)和[規格](docs/SPEC.md)。動作資料改編自 [free-exercise-db](https://github.com/yuhonas/free-exercise-db)，字型為 [LXGW WenKai TC](https://github.com/lxgw/LxgwWenkaiTC)。
