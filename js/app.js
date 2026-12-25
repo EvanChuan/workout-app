@@ -5,6 +5,7 @@ import { DB } from './db.js';
 import { esc, paint, sortable } from './dom.js';
 import { Store } from './store.js';
 import * as W from './workout.js';
+import { bmi, exportSheets, workbook } from './xlsx.js';
 
 const $ = s => document.querySelector(s);
 const PART = { 胸: 'chest', 背: 'back', 腿: 'legs', 肩: 'delts', 手臂: 'arms', 核心: 'core', 其他: 'misc' };
@@ -206,6 +207,8 @@ const V = {
         <label class="f">金鑰<input id="token" type="password" autocomplete="off" placeholder="${on ? '已儲存，要更換時才需要貼上' : 'github_pat_…'}"></label>
         ${btn('connect', on ? '儲存並立即備份' : '連接並備份', 'go')}${on ? sure('disconnect', '移除金鑰') : ''}
         <p class="note">金鑰只存在這支手機。請只給它一個私人 repo 的 Contents 讀寫權限。</p>`}</div>
+      ${bodyForm()}
+      ${section('匯出 Excel')}<div class="pad">${store.history.length || store.library.body.weights.length ? `${btn('export', '匯出全部紀錄', 'alt')}<p class="note">包含每組明細、每次訓練總覽和體重，可用 Excel、Numbers 或 Google 試算表開啟。</p>` : '<p class="note">有紀錄後就能匯出。</p>'}</div>
       ${section('匯入 Motra 紀錄')}<div class="pad"><label class="alt file">選擇 CSV 檔<input type="file" id="csv" accept=".csv,text/csv,text/plain"></label></div>
       ${section('動作與單位')}<div class="pad"><label class="f">預設重量單位<select id="unit"><option value="kg">公斤（kg）</option><option value="lb"${store.library.unit === 'lb' ? ' selected' : ''}>磅（lb）</option></select></label>${btn('nav', '管理動作清單', 'alt', 'data-v="pick" data-scope="manage"')}</div>`;
   },
@@ -228,6 +231,15 @@ const V = {
         <button class="go" data-a="doImport"${p.sessions.length > c.dup ? '' : ' disabled'}>匯入 ${p.sessions.length - c.dup} 次訓練</button>`}</div>`;
   },
 };
+function bodyForm() {
+  const b = store.library.body, u = store.library.unit, now = b.weights.at(-1), v = bmi(b.height, now), show = x => `${W.convert(x.w, x.u, u).toFixed(1).replace(/\.0$/, '')} ${u}`;
+  return `${section('身體資料', v ? `<span class="cnt">BMI ${v}</span>` : '')}<div class="pad"><div class="two">
+      <label class="f">身高（公分）<input id="height" inputmode="decimal" autocomplete="off" placeholder="例如 170" value="${b.height ?? ''}"></label>
+      <label class="f">體重（${u === 'lb' ? '磅' : '公斤'}）<input id="weight" inputmode="decimal" autocomplete="off" placeholder="${now ? `上次 ${show(now)}` : '例如 70'}"></label></div>
+      <label class="f">量體重的日期<input id="weighDate" type="date" max="${localDate()}" value="${localDate()}"></label>
+      ${btn('saveBody', '儲存身體資料', 'go')}</div>
+    ${b.weights.length ? `<ul class="weights">${b.weights.slice(-(ui.max || 5)).reverse().map(x => `<li><span>${day(x.date)}</span><b>${show(x)}</b>${btn('delWeight', ui.sure === x.date ? '確定？' : '刪除', 'link red', `data-e="${x.date}"`)}</li>`).join('')}</ul>${b.weights.length > (ui.max || 5) ? `<div class="pad">${btn('more', '顯示更早的體重', 'alt')}</div>` : ''}` : ''}`;
+}
 const gone = () => `${head('找不到資料', { sub: '可能已經刪除，或訓練已結束' })}<div class="pad">${btn('home', '回首頁', 'go')}</div>`;
 const sure = (act, label) => (ui.sure === act ? btn(act, `確定${label}？`, 'danger on') : btn('sure', label, 'danger', `data-v="${act}"`));
 const lastText = x => { const l = store.last(x.id); return l ? `上次 ${text(l.sets.find(s => s.type === 'work') || l.sets[0], x.kind)}` : x.split ? '分左右' : ''; };
@@ -346,6 +358,24 @@ const A = {
 
   async connect() { await store.connect($('#repo').value, $('#token').value); $('#token').value = ''; render(); toast(store.sync.state === 'ok' ? '備份成功' : store.sync.message); },
   async disconnect() { await store.disconnect(); ui = {}; render(); toast('已移除金鑰，紀錄仍在手機上'); },
+  async saveBody() {
+    const read = id => { const t = $(id).value.replace(',', '.').trim(), n = Number(t); if (t && !(n > 0)) throw new Error('請填數字'); return t ? n : null; };
+    const height = read('#height'), weight = read('#weight');
+    if (!height && !weight && !store.library.body.height) return toast('請填身高或體重');
+    await store.saveBody({ height, ...(weight ? { weight, date: $('#weighDate').value || localDate() } : {}) });
+    $('#weight').value = ''; return toast('已儲存');
+  },
+  delWeight(d) { if (ui.sure !== d.e) { ui.sure = d.e; return render(); } ui.sure = null; return store.saveBody({ date: d.e, weight: null }); },
+  async export() {
+    const name = `健身紀錄-${localDate()}.xlsx`, blob = workbook(exportSheets(store.history, store.catalog, store.library.body, store.library.unit)), file = new File([blob], name, { type: blob.type });
+    // 手機用分享選單，可存到「檔案」或傳出去；電腦直接下載
+    if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) {
+      try { return await navigator.share({ files: [file] }); } catch (e) { if (e.name === 'AbortError') return undefined; }
+    }
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: name });
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    return toast('已匯出 Excel 檔');
+  },
   async doImport() { const n = await store.importSessions(ui.csv.preview); go('history', {}, { reset: true }); toast(`已匯入 ${n} 次訓練`); },
 };
 

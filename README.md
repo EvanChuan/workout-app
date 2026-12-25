@@ -2,7 +2,7 @@
 
 在手機上快速記錄重訓的網頁 app：照上次的菜單開始，做完打勾，自動計算組間休息，並備份到自己的私人 GitHub repo。
 
-**目前進度**：資料邏輯、動作資料庫與操作介面已完成並有測試，尚未上線。尚未用真實的 GitHub 金鑰、Motra 匯出檔和 iPhone 驗證。
+**目前進度**：資料邏輯、動作資料庫與操作介面已完成並有測試。尚未用真實的 GitHub 金鑰、Motra 匯出檔和 iPhone 驗證。
 
 ## 架構
 
@@ -19,6 +19,7 @@
 | `js/core.js` | 資料格式、檔案路徑、衝突合併 |
 | `js/sync.js` | GitHub 備份 |
 | `js/csv.js` | CSV 匯入（例如 Motra 匯出檔） |
+| `js/xlsx.js` | 匯出 Excel |
 | `js/db.js` | 手機端儲存（IndexedDB） |
 | `data/catalog.json` | 內建動作資料庫，由 `tools/build-catalog.mjs` 產生 |
 

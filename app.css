@@ -116,7 +116,8 @@ mark.warmup{background:#ffe08a}mark.work{background:#ffc9d1}mark.cooldown{backgr
 .danger{color:var(--red)}
 .danger.on{background:var(--red);color:#fff}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.two>*{margin-top:0}
+.two>*,.two>.f{margin-top:0}
+.two+.f{margin-top:14px}
 .note{color:var(--mute);font-size:15px;margin:8px 0}
 .tip{padding:11px 20px 11px calc(var(--edge) + 14px);background:rgb(255 224 138/.4);border-top:1px solid var(--thin)}
 .f{display:block;margin-top:14px;color:var(--mute);font-size:15px}
@@ -142,6 +143,10 @@ fieldset{border:0;margin:0 0 14px;padding:0}
 legend{display:flex;justify-content:space-between;align-items:baseline;width:100%;font-weight:700;padding:0 0 6px}
 legend small{font-weight:400}
 .rate{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+
+.weights{margin-top:16px;border-top:1px solid var(--thin)}
+.weights li{display:flex;align-items:center;gap:14px;padding:4px 20px 4px calc(var(--edge) + 14px)}
+.weights span{color:var(--mute);width:100px;white-space:nowrap}.weights b{flex:1}
 
 /* 頁尾 */
 #foot{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:620px;z-index:5;background:#fff}

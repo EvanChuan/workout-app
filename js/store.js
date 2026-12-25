@@ -154,6 +154,16 @@ export class Store {
 
   // ---------- 動作與設定 ----------
   setUnit(unit) { return this.run(() => this.putLibrary({ unit })); }
+  // 身高和體重。weight 給 null 就是刪除那一天的紀錄
+  saveBody({ height, date, weight, u = this.library.unit }) {
+    return this.run(() => {
+      const b = this.library.body, ok = (v, lo, hi, what) => { if (!(v >= lo && v <= hi)) throw new Error(`${what}請填 ${lo} 到 ${hi} 之間`); };
+      if (height) ok(height, 80, 250, '身高（公分）');
+      if (weight) ok(weight, ...(u === 'lb' ? [40, 900] : [20, 400]), `體重（${u}）`);
+      const weights = date === undefined ? b.weights : [...b.weights.filter(x => x.date !== date), ...(weight ? [{ date, w: weight, u }] : [])];
+      return this.putLibrary({ body: { height: height === undefined ? b.height : height, weights } });
+    });
+  }
   // 沒有 id 就是新增；有 id 就是修改（內建動作也可以改名、改分左右、隱藏）
   saveExercise(e) {
     return this.run(async () => {

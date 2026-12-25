@@ -60,12 +60,19 @@ export function normTemplate(t) {
   };
 }
 
-// 個人設定：預設單位，加上自訂或修改過的動作（內建動作不存在這裡）
+// 身體資料：身高（公分）和體重，體重每天最多一筆，依日期排序
+function normBody(b) {
+  const days = new Map();
+  for (const x of arr(b?.weights)) if (x && isDate(x.date) && num(x.w)) days.set(x.date, { date: x.date, w: num(x.w), u: unit(x.u) });
+  return { height: num(b?.height) || null, weights: [...days.values()].sort((a, c) => a.date.localeCompare(c.date)) };
+}
+
+// 個人設定：預設單位、身體資料，加上自訂或修改過的動作（內建動作不存在這裡）
 export function normLibrary(l) {
   if (!l || !Array.isArray(l.exercises)) throw new Error('動作清單格式不正確');
   const seen = new Set();
   return {
-    unit: unit(l.unit),
+    unit: unit(l.unit), body: normBody(l.body),
     exercises: l.exercises.filter(e => e && okId(e.id) && !seen.has(e.id) && seen.add(e.id)).map(e => ({
       id: e.id, name: str(e.name).trim() || e.id,
       group: GROUPS.includes(e.group) ? e.group : '其他', equipment: EQUIPMENT.includes(e.equipment) ? e.equipment : '其他',
@@ -103,7 +110,8 @@ export function merge(path, localText, remoteText) {
   const [win, lose] = l.updatedAt > r.updatedAt ? [l, r] : [r, l];
   if (path === LIB_PATH) {
     const have = new Set(win.exercises.map(e => e.id));
-    return { text: serialize({ ...win, exercises: [...win.exercises, ...lose.exercises.filter(e => !have.has(e.id))] }), loser: null };
+    const body = { height: win.body.height ?? lose.body.height, weights: [...lose.body.weights, ...win.body.weights] }; // 同一天以較新的為準
+    return { text: serialize(normLibrary({ ...win, body, exercises: [...win.exercises, ...lose.exercises.filter(e => !have.has(e.id))] })), loser: null };
   }
   const bare = o => serialize({ ...o, updatedAt: 0 });
   return { text: serialize(win), loser: bare(l) === bare(r) ? null : serialize(lose) };

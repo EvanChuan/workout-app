@@ -2,7 +2,7 @@
 // 字型：用過就留在手機。GitHub API 一律不快取
 const CACHE = 'workout-v1', FONTS = 'workout-fonts-v1';
 const FILES = ['./', 'app.css', 'manifest.webmanifest', 'data/catalog.json', 'fonts/fonts.css', 'icons/180.png', 'icons/192.png',
-  ...['app', 'catalog', 'core', 'csv', 'db', 'dom', 'main', 'store', 'sync', 'workout'].map(f => `js/${f}.js`)];
+  ...['app', 'catalog', 'core', 'csv', 'db', 'dom', 'main', 'store', 'sync', 'workout', 'xlsx'].map(f => `js/${f}.js`)];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'no-cache' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('workout-') && k !== CACHE && k !== FONTS).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 
