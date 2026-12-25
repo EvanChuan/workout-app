@@ -175,18 +175,6 @@ export class Store {
       return this.catalog.get(id);
     });
   }
-  importSessions({ sessions, newExercises }) {
-    return this.run(async () => {
-      const fresh = sessions.filter(s => !this.sessions.has(s.id));
-      if (newExercises.length && fresh.length) await this.putLibrary({ exercises: [...this.library.exercises, ...newExercises.filter(e => !this.catalog.get(e.id))] });
-      const paths = new Set(fresh.map(s => sessionPath(s.id))), deleted = this.deleted.filter(p => !paths.has(p));
-      await this.db.write({ put: fresh.map(s => ['sessions', s]), kv: { deleted } });
-      this.deleted = deleted;
-      for (const s of fresh) this.sessions.set(s.id, s);
-      this.emit('session'); this.schedule();
-      return fresh.length;
-    });
-  }
 
   // ---------- 備份 ----------
   async connect(repo, token) {

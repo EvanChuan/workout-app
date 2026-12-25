@@ -14,7 +14,6 @@
 | `js/catalog.js` | 動作搜尋、篩選、替代動作建議 |
 | `js/core.js` | 資料格式、檔案路徑、衝突合併 |
 | `js/sync.js` | GitHub 備份 |
-| `js/csv.js` | CSV 匯入（例如 Motra 匯出檔） |
 | `js/xlsx.js` | 匯出 Excel |
 | `js/db.js` | 手機端儲存（IndexedDB） |
 | `data/catalog.json` | 內建動作資料庫，由 `tools/build-catalog.mjs` 產生 |

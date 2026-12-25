@@ -1,6 +1,5 @@
 // 操作介面。資料一律透過 Store 讀寫，這裡只負責畫面與點按
 import { EQUIPMENT, GROUPS, localDate } from './core.js';
-import { FIELDS, buildImport, detectOrder, guessMapping, parseCSV, unitIn } from './csv.js';
 import { DB } from './db.js';
 import { esc, paint, sortable } from './dom.js';
 import { Store } from './store.js';
@@ -179,7 +178,7 @@ const V = {
       const st = W.stats(s, store.library.unit);
       out += `<li class="ex"><span class="date"><b>${+s.date.slice(8)}</b>${WD[new Date(`${s.date}T00:00`).getDay()]}</span>${btn('nav', `<span class="grow"><b>${title(s)}</b><small>${st.sets} 組 · ${st.volume.toLocaleString()} ${store.library.unit}${st.minutes ? ` · ${st.minutes} 分鐘` : ''}</small></span>${parts(s)}`, 'body row', `data-v="past" data-scope="past" data-id="${s.id}"`)}</li>`;
     }
-    return `<header class="title"><h1>歷史紀錄</h1></header>${h.length ? `${out}</ul>${h.length > (ui.max || 40) ? `<div class="pad">${btn('more', '顯示更早的紀錄', 'alt')}</div>` : ''}` : `<ul class="line-top"><li class="empty">練完第一次後會出現在這裡。有 Motra 的紀錄，可以到「設定」匯入。</li></ul>`}`;
+    return `<header class="title"><h1>歷史紀錄</h1></header>${h.length ? `${out}</ul>${h.length > (ui.max || 40) ? `<div class="pad">${btn('more', '顯示更早的紀錄', 'alt')}</div>` : ''}` : `<ul class="line-top"><li class="empty">練完第一次後會出現在這裡。</li></ul>`}`;
   },
 
   past() {
@@ -208,27 +207,8 @@ const V = {
         ${btn('connect', on ? '儲存並立即備份' : '連接並備份', 'go')}${on ? sure('disconnect', '移除金鑰') : ''}
         <p class="note">金鑰只存在這支手機。請只給它一個私人 repo 的 Contents 讀寫權限。</p>`}</div>
       ${bodyForm()}
-      ${section('匯出 Excel')}<div class="pad">${store.history.length || store.library.body.weights.length ? `${btn('export', '匯出全部紀錄', 'alt')}<p class="note">包含每組明細、每次訓練總覽和體重，可用 Excel、Numbers 或 Google 試算表開啟。</p>` : '<p class="note">有紀錄後就能匯出。</p>'}</div>
-      ${section('匯入 Motra 紀錄')}<div class="pad"><label class="alt file">選擇 CSV 檔<input type="file" id="csv" accept=".csv,text/csv,text/plain"></label></div>
+      ${section('匯出 Excel')}<div class="pad">${btn('export', '匯出紀錄成 Excel', 'go')}<p class="note">包含每組明細、每次訓練總覽和體重，可用 Excel、Numbers 或 Google 試算表開啟。</p></div>
       ${section('動作與單位')}<div class="pad"><label class="f">預設重量單位<select id="unit"><option value="kg">公斤（kg）</option><option value="lb"${store.library.unit === 'lb' ? ' selected' : ''}>磅（lb）</option></select></label>${btn('nav', '管理動作清單', 'alt', 'data-v="pick" data-scope="manage"')}</div>`;
-  },
-
-  csv() {
-    const c = ui.csv;
-    if (!c) return gone();
-    const p = c.preview, need = FIELDS.filter(([k, , req]) => req && c.map[k] < 0 && !(k === 'reps' && c.map.duration >= 0));
-    const opts = k => `<option value="-1">不使用</option>${c.file.headers.map((h, i) => `<option value="${i}"${c.map[k] === i ? ' selected' : ''}>${esc(h || `第 ${i + 1} 欄`)}</option>`).join('')}`;
-    const asks = c.map.weight >= 0 && c.map.unit < 0 && !unitIn(c.file.headers[c.map.weight]);
-    return `${head('匯入紀錄', { left: '取消', sub: '已自動猜測欄位，請確認對應是否正確' })}
-      ${section('欄位對應')}<div class="pad">${FIELDS.map(([k, l, req]) => `<label class="f">${l}${req ? '' : '（可不選）'}<select id="map-${k}" data-map="${k}">${opts(k)}</select></label>`).join('')}
-      ${asks ? `<label class="f">檔案沒標單位，重量是<select id="csvUnit"><option value="kg">公斤（kg）</option><option value="lb"${c.unit === 'lb' ? ' selected' : ''}>磅（lb）</option></select></label>` : ''}
-      ${c.ask ? `<label class="f">日期寫法<select id="csvOrder"><option value="mdy">月／日／年</option><option value="dmy"${c.order === 'dmy' ? ' selected' : ''}>日／月／年</option></select></label>` : ''}</div>
-      ${section('預覽')}<div class="pad">${need.length ? `<p class="note red">請先選擇：${need.map(x => x[1]).join('、')}</p>` : `
-        <p><b>${p.sessions.length} 次訓練、${p.sets} 組</b>${c.dup ? `，其中 ${c.dup} 次已匯入過，會略過` : ''}</p>
-        ${p.sessions.slice(-3).reverse().map(s => `<p class="note">${s.date}　${s.entries.slice(0, 3).map(e => `${esc(e.name)} ${text(e.sets[0], e.kind)}`).join('、')}</p>`).join('')}
-        ${p.newExercises.length ? `<p class="note">有 ${p.newExercises.length} 個動作不在資料庫，會新增到「其他」，之後可以改。</p>` : ''}
-        ${p.skipped.length ? `<p class="note red">有 ${p.skipped.length} 列無法匯入，例如第 ${p.skipped[0].row} 筆：${p.skipped[0].why}</p>` : ''}
-        <button class="go" data-a="doImport"${p.sessions.length > c.dup ? '' : ' disabled'}>匯入 ${p.sessions.length - c.dup} 次訓練</button>`}</div>`;
   },
 };
 function bodyForm() {
@@ -367,6 +347,7 @@ const A = {
   },
   delWeight(d) { if (ui.sure !== d.e) { ui.sure = d.e; return render(); } ui.sure = null; return store.saveBody({ date: d.e, weight: null }); },
   async export() {
+    if (!store.history.length && !store.library.body.weights.length) return toast('還沒有紀錄，先完成一次訓練再匯出');
     const name = `健身紀錄-${localDate()}.xlsx`, blob = workbook(exportSheets(store.history, store.catalog, store.library.body, store.library.unit)), file = new File([blob], name, { type: blob.type });
     // 手機用分享選單，可存到「檔案」或傳出去；電腦直接下載
     if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) {
@@ -376,7 +357,6 @@ const A = {
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
     return toast('已匯出 Excel 檔');
   },
-  async doImport() { const n = await store.importSessions(ui.csv.preview); go('history', {}, { reset: true }); toast(`已匯入 ${n} 次訓練`); },
 };
 
 let last = Promise.resolve();
@@ -399,12 +379,6 @@ document.addEventListener('input', ev => {
 });
 document.addEventListener('focusin', ev => { if (ev.target.matches('.stepper input')) ev.target.select(); });
 document.addEventListener('focusout', ev => { if (ev.target.matches('.stepper input')) setTimeout(() => render()); });
-function readCsv(c) {
-  const found = detectOrder(c.map.date < 0 ? [] : c.file.rows.map(r => r[c.map.date]));
-  c.ask = found === null;
-  c.preview = buildImport(c.file, c.map, { unit: c.unit, order: found || c.order, catalog: store.catalog });
-  c.dup = c.preview.sessions.filter(s => store.sessions.has(s.id)).length;
-}
 document.addEventListener('change', async ev => {
   const t = ev.target;
   try {
@@ -412,16 +386,6 @@ document.addEventListener('change', async ev => {
     if (t.id === 'equip') { ui.equip = t.value || undefined; render(); }
     if (t.id === 'unit') await store.setUnit(t.value);
     if (t.id === 'tplName' && t.value.trim()) await store.editTemplate(page.id, s => ({ ...s, title: t.value.trim() }));
-    if (t.id === 'csv' && t.files[0]) {
-      const file = parseCSV(await t.files[0].text());
-      if (!file.rows.length) return toast('這個檔案沒有資料');
-      const c = { file, map: guessMapping(file.headers), unit: store.library.unit, order: 'mdy' };
-      readCsv(c); go('csv'); ui.csv = c; render(true);
-    }
-    if (ui.csv && (t.dataset.map || t.id === 'csvUnit' || t.id === 'csvOrder')) {
-      if (t.dataset.map) ui.csv.map[t.dataset.map] = +t.value; else ui.csv[t.id === 'csvUnit' ? 'unit' : 'order'] = t.value;
-      readCsv(ui.csv); render();
-    }
   } catch (e) { console.error(e); toast(e.message); }
 });
 

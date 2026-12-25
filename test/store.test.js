@@ -121,7 +121,7 @@ test('雲端壞檔案：略過，不套用也不覆蓋', async () => {
   assert.equal(gh.files.get('sessions/2026/2026-01-01-bad.json'), '{oops');
 });
 
-test('從課表開始並更新課表；大量匯入只有一個 commit', async () => {
+test('從課表開始並更新課表；大量紀錄只有一個 commit', async () => {
   const gh = new FakeGitHub(), a = await device(gh), t = await a.saveAsTemplate((await train(a)).id, '推日');
   await a.begin({ templateId: t.id }); const id = a.active.entries[0].id;
   await a.updateSet(id, 0, { w: 65 }); await a.toggleSet(id, 0); await a.finish({ updateValues: true });
@@ -130,8 +130,7 @@ test('從課表開始並更新課表；大量匯入只有一個 commit', async (
   assert.equal(a.templates.get(t.id).entries.length, 2);
   await a.backup();
   const many = Array.from({ length: 450 }, (_, i) => ({ ...a.history[0], id: `2025-x${i}`, date: '2025-01-01' }));
-  assert.equal(await a.importSessions({ sessions: many, newExercises: [] }), 450);
-  assert.equal(await a.importSessions({ sessions: many, newExercises: [] }), 0);
+  for (const s of many) a.sessions.set(s.id, s);
   const before = gh.log.filter(l => l === 'POST /git/commits').length; await a.backup();
   assert.equal(gh.log.filter(l => l === 'POST /git/commits').length - before, 1);
   assert.equal(sessionFiles(gh).length, 452);

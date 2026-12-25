@@ -24,8 +24,7 @@ export function lastSets(sessions, ex, excludeId) {
   for (const s of [...sessions].sort(byNewest)) {
     if (s.id === excludeId) continue;
     const mine = s.entries.filter(e => e.ex === ex), sets = mine.flatMap(e => e.sets.filter(x => x.done));
-    // 匯入的紀錄沒有左右資訊，不拿來當依據
-    if (sets.length) return { date: s.date, sets, split: s.source === 'import' ? null : mine.at(-1).split };
+    if (sets.length) return { date: s.date, sets, split: mine.at(-1).split };
   }
   return null;
 }

@@ -14,6 +14,6 @@ export async function seed(store) {
     for (const e of s.entries) e.sets.forEach((_, i) => { t += 95e3 + (i % 3) * 14e3; s = W.toggleSet(s, e.id, i, new Date(t)); });
     return W.finish(s, { now: new Date(t + 6e4), status: { energy: 4, soreness: 2, sleep: 3 } }).session;
   });
-  await store.importSessions({ sessions, newExercises: [] });
+  for (const s of sessions) await store.run(() => store.put('session', s));
   await store.saveAsTemplate(sessions[1].id, '腿日'); await store.saveAsTemplate(sessions[0].id, '推日 A');
 }
